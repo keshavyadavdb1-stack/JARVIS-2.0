@@ -1,0 +1,16 @@
+{
+  "id": "jarvis.example.hello",
+  "pluginId": "jarvis.example.hello",
+  "name": "Hello World Plugin",
+  "version": "1.0.0",
+  "description": "Example plugin demonstrating JARVIS plugin capabilities",
+  "author": "JARVIS Team",
+  "entryAssembly": "ExamplePlugin.dll",
+  "trustTier": "SignedFirstParty",
+  "minJarvisVersion": "0.8.0",
+  "capabilities": [
+    "example.hello"
+  ],
+  "permissions": [],
+  "dependencies": []
+}

@@ -1,0 +1,35 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <UseWindowsForms>true</UseWindowsForms>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>JARVIS.Shell</RootNamespace>
+    <AssemblyName>JARVIS.Shell</AssemblyName>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\JARVIS.Contracts\JARVIS.Contracts.csproj" />
+    <ProjectReference Include="..\JARVIS.Infrastructure\JARVIS.Infrastructure.csproj" />
+    <ProjectReference Include="..\JARVIS.InteractionAndSession\JARVIS.InteractionAndSession.csproj" />
+    <ProjectReference Include="..\JARVIS.MemoryAndKnowledge\JARVIS.MemoryAndKnowledge.csproj" />
+    <ProjectReference Include="..\JARVIS.VoiceRuntime\JARVIS.VoiceRuntime.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="JARVIS.Shell.Tests" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection.Abstractions" Version="10.0.0" />
+    <PackageReference Include="Microsoft.Extensions.Logging.Abstractions" Version="10.0.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Resource Include="Resources\jarvis.ico" Condition="Exists('Resources\jarvis.ico')" />
+  </ItemGroup>
+
+</Project>

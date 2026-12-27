@@ -1,0 +1,49 @@
+name: Windows packages
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'backend/**'
+      - '.github/workflows/windows-packages.yml'
+      - 'LICENSE'
+permissions:
+  contents: read
+jobs:
+  package:
+    runs-on: windows-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+      - name: Build Windows x64 installer and ZIP
+        shell: powershell
+        run: ./backend/build-package.ps1
+      - name: Check ZIP contents and calculate SHA-256
+        shell: pwsh
+        working-directory: backend/dist
+        run: |
+          $files = @(Get-ChildItem -File JARVIS-*-Setup.exe, JARVIS-*-win-x64.zip)
+          if ($files.Count -ne 2) { throw "Expected one installer and one ZIP" }
+          $zip = [IO.Compression.ZipFile]::OpenRead(($files | Where-Object Extension -eq '.zip').FullName)
+          try {
+            $paths = $zip.Entries.FullName -replace '\\','/'
+            foreach ($file in 'JARVIS/JARVIS.exe','JARVIS/app/JARVIS.Host.exe','JARVIS/app/appsettings.json','JARVIS/Install Requirements.cmd','JARVIS/LICENSE') {
+              if ($file -notin $paths) { throw "Missing $file" }
+            }
+            if ($paths -match '(?i)\.(pdb|db|sqlite|sqlite3|log|pfx|key)$|/(vault|TestResults|audit)/') { throw "Unexpected private or build output" }
+          } finally { $zip.Dispose() }
+          if ((Get-Content JARVIS/app/appsettings.json -Raw | ConvertFrom-Json).Testing.HttpApiEnabled -ne $false) { throw 'Testing API must be disabled' }
+          $files | ForEach-Object { "$((Get-FileHash $_.FullName).Hash)  $($_.Name)" } | Set-Content SHA256SUMS.txt -Encoding ascii
+      - uses: actions/upload-artifact@v4
+        with:
+          name: JARVIS-Windows-x64
+          if-no-files-found: error
+          path: |
+            backend/dist/JARVIS-*-Setup.exe
+            backend/dist/JARVIS-*-win-x64.zip
+            backend/dist/SHA256SUMS.txt

@@ -1,0 +1,11 @@
+Label,Command
+create_file_note1,"create a new file ""<FIXTURES>\alpha\note1.txt"" with text hello batch seven f"
+create_folder,"create a new folder ""<FIXTURES>\alpha"""
+create_future,remind me in 3 minutes to check the batch seven f synthetic reminder
+no_time_clarify,remind me to call the synthetic test contact
+recall_fact,what do you remember about my project color
+remember_fact,remember my project color is cobalt
+time_en,what time is it
+time_hi,अभी कितने बजे हैं?
+time_hinglish,kitne baje hain
+unsupported,what is the latest downloaded file

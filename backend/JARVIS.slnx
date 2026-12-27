@@ -1,0 +1,44 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/JARVIS.AIGateway/JARVIS.AIGateway.csproj" />
+    <Project Path="src/JARVIS.BrowserBridge/JARVIS.BrowserBridge.csproj" />
+    <Project Path="src/JARVIS.CapabilityPlatform/JARVIS.CapabilityPlatform.csproj" />
+    <Project Path="src/JARVIS.ContextService/JARVIS.ContextService.csproj" />
+    <Project Path="src/JARVIS.Contracts/JARVIS.Contracts.csproj" />
+    <Project Path="src/JARVIS.Host/JARVIS.Host.csproj" />
+    <Project Path="src/JARVIS.Infrastructure/JARVIS.Infrastructure.csproj" />
+    <Project Path="src/JARVIS.InteractionAndSession/JARVIS.InteractionAndSession.csproj" />
+    <Project Path="src/JARVIS.MemoryAndKnowledge/JARVIS.MemoryAndKnowledge.csproj" />
+    <Project Path="src/JARVIS.OrchestrationKernel/JARVIS.OrchestrationKernel.csproj" />
+    <Project Path="src/JARVIS.PluginPlatform/JARVIS.PluginPlatform.csproj" />
+    <Project Path="src/JARVIS.PolicyAndTrust/JARVIS.PolicyAndTrust.csproj" />
+    <Project Path="src/JARVIS.ResultIntelligence/JARVIS.ResultIntelligence.csproj" />
+    <Project Path="src/JARVIS.ResultIntelligence.Phase4CAdapter/JARVIS.ResultIntelligence.Phase4CAdapter.csproj" />
+    <Project Path="src/JARVIS.Scheduling/JARVIS.Scheduling.csproj" />
+    <Project Path="src/JARVIS.Shell/JARVIS.Shell.csproj" />
+    <Project Path="src/JARVIS.Understanding/JARVIS.Understanding.csproj" />
+    <Project Path="src/JARVIS.VoiceRuntime/JARVIS.VoiceRuntime.csproj" />
+    <Project Path="src/JARVIS.WorkflowRuntime/JARVIS.WorkflowRuntime.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/JARVIS.AIGateway.Tests/JARVIS.AIGateway.Tests.csproj" />
+    <Project Path="tests/JARVIS.BrowserBridge.Tests/JARVIS.BrowserBridge.Tests.csproj" />
+    <Project Path="tests/JARVIS.CapabilityPlatform.Tests/JARVIS.CapabilityPlatform.Tests.csproj" />
+    <Project Path="tests/JARVIS.Contracts.Tests/JARVIS.Contracts.Tests.csproj" />
+    <Project Path="tests/JARVIS.Infrastructure.Tests/JARVIS.Infrastructure.Tests.csproj" />
+    <Project Path="tests/JARVIS.Integration.Tests/JARVIS.Integration.Tests.csproj" />
+    <Project Path="tests/JARVIS.MemoryAndKnowledge.Tests/JARVIS.MemoryAndKnowledge.Tests.csproj" />
+    <Project Path="tests/JARVIS.Notifications.Tests/JARVIS.Notifications.Tests.csproj" />
+    <Project Path="tests/JARVIS.OrchestrationKernel.Tests/JARVIS.OrchestrationKernel.Tests.csproj" />
+    <Project Path="tests/JARVIS.Performance.Tests/JARVIS.Performance.Tests.csproj" />
+    <Project Path="tests/JARVIS.PluginPlatform.Tests/JARVIS.PluginPlatform.Tests.csproj" />
+    <Project Path="tests/JARVIS.PolicyAndTrust.Tests/JARVIS.PolicyAndTrust.Tests.csproj" />
+    <Project Path="tests/JARVIS.ResultIntelligence.Tests/JARVIS.ResultIntelligence.Tests.csproj" />
+    <Project Path="tests/JARVIS.Scheduling.Tests/JARVIS.Scheduling.Tests.csproj" />
+    <Project Path="tests/JARVIS.Shell.Tests/JARVIS.Shell.Tests.csproj" />
+    <Project Path="tests/JARVIS.Understanding.Tests/JARVIS.Understanding.Tests.csproj" />
+    <Project Path="tests/JARVIS.VoiceRuntime.Tests/JARVIS.VoiceRuntime.Tests.csproj" />
+    <Project Path="tests/JARVIS.WorkflowAutomation.Tests/JARVIS.WorkflowAutomation.Tests.csproj" />
+    <Project Path="tests/JARVIS.WorkflowRuntime.Tests/JARVIS.WorkflowRuntime.Tests.csproj" />
+  </Folder>
+</Solution>

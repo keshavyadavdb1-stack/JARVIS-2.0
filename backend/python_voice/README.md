@@ -1,0 +1,42 @@
+# Speech input and spoken replies
+
+The default speech path has three stages. Vosk listens locally for a wake word, the Python helper sends spoken commands to Google Speech Recognition, and Windows SAPI reads replies aloud. The orb microphone provides a second way to start a command.
+
+## Set up speech on Windows
+
+1. Allow desktop apps to use the microphone. Select the input device and speakers you intend to use.
+2. From the repository root, download the wake model into `backend\models\vosk`. Running the script from the backend directory keeps the model in the host’s search path.
+
+   ```powershell
+   Push-Location .\backend
+   try {
+       .\download-vosk-model.ps1
+       Test-Path .\models\vosk\vosk-model-small-en-us-0.15\am\final.mdl
+   } finally {
+       Pop-Location
+   }
+   ```
+
+3. For Google recognition, install the dependencies into the Python environment available to JARVIS on PATH.
+
+   ```powershell
+   python -m pip install pywin32 pyaudiowpatch SpeechRecognition
+   ```
+
+4. Follow the [host launch instructions](../../ENVIRONMENT_PREREQUISITES.md). In a quiet room, use the orb mic to ask “What time is it?” Check the transcript and spoken reply. Then try “Hey JARVIS,” wait for listening to start and repeat the question.
+
+## Isolate a speech problem
+
+| Observation | Check |
+| --- | --- |
+| Mic button works but the wake phrase does not trigger | Wake model location and selected microphone |
+| Listening starts but the transcript differs | Input device, speech language and recognition service |
+| Text appears but the reply is silent | Windows playback device, volume and SAPI voice |
+
+Treat transcripts, audio and logs as private. Review [data handling](../../docs/privacy.md) before recording or sharing a sample.
+
+## Development
+
+The [Google helper](google_stt_service.py) and [lifecycle manager](../src/JARVIS.VoiceRuntime/SttServiceLifecycleManager.cs) implement the online recognition path.
+
+From the repository root, run `dotnet test backend/tests/JARVIS.VoiceRuntime.Tests -c Release` for voice runtime coverage. Use the two short listening checks above for end-to-end audio verification.

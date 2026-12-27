@@ -1,0 +1,54 @@
+{
+  "name": "UK Bank Holidays",
+  "country": "United Kingdom",
+  "description": "Bank holidays observed in England and Wales",
+  "yearRange": {
+    "startYear": 2024,
+    "endYear": 2030
+  },
+  "holidays": [
+    {
+      "name": "New Year's Day",
+      "month": 1,
+      "day": 1,
+      "type": "Fixed"
+    },
+    {
+      "name": "Good Friday",
+      "type": "Floating",
+      "observance": "easter minus 2 days"
+    },
+    {
+      "name": "Easter Monday",
+      "type": "Floating",
+      "observance": "easter plus 1 day"
+    },
+    {
+      "name": "Early May Bank Holiday",
+      "type": "Floating",
+      "observance": "first monday of may"
+    },
+    {
+      "name": "Spring Bank Holiday",
+      "type": "Floating",
+      "observance": "last monday of may"
+    },
+    {
+      "name": "Summer Bank Holiday",
+      "type": "Floating",
+      "observance": "last monday of august"
+    },
+    {
+      "name": "Christmas Day",
+      "month": 12,
+      "day": 25,
+      "type": "Fixed"
+    },
+    {
+      "name": "Boxing Day",
+      "month": 12,
+      "day": 26,
+      "type": "Fixed"
+    }
+  ]
+}

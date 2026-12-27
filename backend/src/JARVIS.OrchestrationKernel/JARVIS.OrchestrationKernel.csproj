@@ -1,0 +1,31 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <RootNamespace>JARVIS.OrchestrationKernel</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\JARVIS.Contracts\JARVIS.Contracts.csproj" />
+    <ProjectReference Include="..\JARVIS.Infrastructure\JARVIS.Infrastructure.csproj" />
+    <ProjectReference Include="..\JARVIS.PolicyAndTrust\JARVIS.PolicyAndTrust.csproj" />
+    <ProjectReference Include="..\JARVIS.CapabilityPlatform\JARVIS.CapabilityPlatform.csproj" />
+    <ProjectReference Include="..\JARVIS.Understanding\JARVIS.Understanding.csproj" />
+    <ProjectReference Include="..\JARVIS.ResultIntelligence\JARVIS.ResultIntelligence.csproj" />
+    <ProjectReference Include="..\JARVIS.ResultIntelligence.Phase4CAdapter\JARVIS.ResultIntelligence.Phase4CAdapter.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Extensions.Configuration.Abstractions" Version="10.0.0" />
+    <PackageReference Include="Microsoft.Extensions.Logging.Abstractions" Version="10.0.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <AssemblyAttribute Include="System.Runtime.CompilerServices.InternalsVisibleTo">
+      <_Parameter1>JARVIS.Integration.Tests</_Parameter1>
+    </AssemblyAttribute>
+  </ItemGroup>
+
+</Project>

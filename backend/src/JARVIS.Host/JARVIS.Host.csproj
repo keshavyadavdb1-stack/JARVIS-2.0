@@ -1,0 +1,63 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <!-- No console window; ConsoleWindow.cs opens one when it is needed. -->
+    <OutputType>WinExe</OutputType>
+    <Version>0.8.0</Version>
+    <Product>JARVIS</Product>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>JARVIS.Host</RootNamespace>
+    <AssemblyName>JARVIS.Host</AssemblyName>
+    <!-- Single composition root — wires all 14 modules (ADR-012) -->
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(JarvisProductionPackage)' == 'true'">
+    <DefineConstants>$(DefineConstants);JARVIS_PRODUCTION_PACKAGE</DefineConstants>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\JARVIS.Contracts\JARVIS.Contracts.csproj" />
+    <ProjectReference Include="..\JARVIS.Infrastructure\JARVIS.Infrastructure.csproj" />
+    <ProjectReference Include="..\JARVIS.PolicyAndTrust\JARVIS.PolicyAndTrust.csproj" />
+    <ProjectReference Include="..\JARVIS.CapabilityPlatform\JARVIS.CapabilityPlatform.csproj" />
+    <ProjectReference Include="..\JARVIS.AIGateway\JARVIS.AIGateway.csproj" />
+    <ProjectReference Include="..\JARVIS.ContextService\JARVIS.ContextService.csproj" />
+    <ProjectReference Include="..\JARVIS.MemoryAndKnowledge\JARVIS.MemoryAndKnowledge.csproj" />
+    <ProjectReference Include="..\JARVIS.Understanding\JARVIS.Understanding.csproj" />
+    <ProjectReference Include="..\JARVIS.OrchestrationKernel\JARVIS.OrchestrationKernel.csproj" />
+    <ProjectReference Include="..\JARVIS.InteractionAndSession\JARVIS.InteractionAndSession.csproj" />
+    <ProjectReference Include="..\JARVIS.VoiceRuntime\JARVIS.VoiceRuntime.csproj" />
+    <ProjectReference Include="..\JARVIS.Scheduling\JARVIS.Scheduling.csproj" />
+    <ProjectReference Include="..\JARVIS.WorkflowRuntime\JARVIS.WorkflowRuntime.csproj" />
+    <ProjectReference Include="..\JARVIS.PluginPlatform\JARVIS.PluginPlatform.csproj" />
+    <ProjectReference Include="..\JARVIS.BrowserBridge\JARVIS.BrowserBridge.csproj" />
+    <ProjectReference Include="..\JARVIS.Shell\JARVIS.Shell.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="10.0.0" />
+    <PackageReference Include="Microsoft.Extensions.Hosting" Version="10.0.0" />
+    <PackageReference Include="Microsoft.Extensions.Logging" Version="10.0.0" />
+    <PackageReference Include="Microsoft.Extensions.Configuration" Version="10.0.0" />
+    <PackageReference Include="Microsoft.Extensions.Configuration.Json" Version="10.0.0" />
+    <PackageReference Include="Microsoft.Extensions.Configuration.EnvironmentVariables" Version="10.0.0" />
+    <PackageReference Include="NAudio.Core" Version="2.2.1" />
+    <PackageReference Include="NAudio.Wasapi" Version="2.2.1" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Content Include="appsettings.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="..\..\resources\calendars\*.json" LinkBase="resources\calendars">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="JARVIS.Integration.Tests" />
+  </ItemGroup>
+
+</Project>

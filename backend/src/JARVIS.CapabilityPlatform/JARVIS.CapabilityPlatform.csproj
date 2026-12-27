@@ -1,0 +1,32 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <RootNamespace>JARVIS.CapabilityPlatform</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\JARVIS.Contracts\JARVIS.Contracts.csproj" />
+    <ProjectReference Include="..\JARVIS.Infrastructure\JARVIS.Infrastructure.csproj" />
+    <ProjectReference Include="..\JARVIS.PolicyAndTrust\JARVIS.PolicyAndTrust.csproj" />
+    <ProjectReference Include="..\JARVIS.Scheduling\JARVIS.Scheduling.csproj" />
+    <ProjectReference Include="..\JARVIS.WorkflowRuntime\JARVIS.WorkflowRuntime.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Windows Desktop framework assemblies for UI Automation (CAP-APP-002) -->
+    <FrameworkReference Include="Microsoft.WindowsDesktop.App.WPF" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Extensions.Logging.Abstractions" Version="10.0.0" />
+    <!-- NAudio for Core Audio volume (CAP-SYS-001) -->
+    <PackageReference Include="NAudio.Core" Version="2.2.1" />
+    <PackageReference Include="NAudio.Wasapi" Version="2.2.1" />
+    <!-- WMI for brightness control (CAP-SYS-002) + health report (CAP-DIAG-001) -->
+    <PackageReference Include="System.Management" Version="9.0.6" />
+  </ItemGroup>
+
+</Project>

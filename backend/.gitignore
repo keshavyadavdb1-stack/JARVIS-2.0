@@ -1,0 +1,29 @@
+# Build outputs
+**/bin/
+**/obj/
+
+# NuGet packages (restored on build)
+**/packages/
+**/.nuget/
+
+# Rider / VS / VS Code artifacts
+**/.vs/
+**/.idea/
+**/*.user
+**/*.suo
+**/*.userprefs
+**/*.DotSettings.user
+
+# Test results
+**/TestResults/
+**/coverage/
+**/*.trx
+
+# SQLite runtime databases (not source)
+**/*.db
+**/*.db-shm
+**/*.db-wal
+
+# Secrets / local config overrides
+**/appsettings.local.json
+**/*.enc

@@ -1,0 +1,382 @@
+<Window x:Class="JARVIS.Shell.Views.DashboardWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:converters="clr-namespace:JARVIS.Shell.Converters"
+        xmlns:controls="clr-namespace:JARVIS.Shell.Controls"
+        mc:Ignorable="d"
+        Title="JARVIS Analytics Dashboard"
+        Width="1000" Height="700"
+        MinWidth="800" MinHeight="600"
+        WindowStartupLocation="CenterScreen"
+        Background="#FF0A1428"
+        Foreground="White">
+
+    <Window.Resources>
+        <!-- Value Converters -->
+        <converters:HealthColorConverter x:Key="HealthColorConverter"/>
+        <converters:BatteryColorConverter x:Key="BatteryColorConverter"/>
+        <converters:StatusColorConverter x:Key="StatusColorConverter"/>
+        <!-- Card Style -->
+        <Style x:Key="CardStyle" TargetType="Border">
+            <Setter Property="Background" Value="#FF1A2438"/>
+            <Setter Property="CornerRadius" Value="8"/>
+            <Setter Property="Padding" Value="20"/>
+            <Setter Property="Margin" Value="8"/>
+        </Style>
+
+        <!-- Header Text Style -->
+        <Style x:Key="HeaderStyle" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="20"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="Margin" Value="0,0,0,16"/>
+        </Style>
+
+        <!-- Subheader Style -->
+        <Style x:Key="SubheaderStyle" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Foreground" Value="#FFAAAAAA"/>
+            <Setter Property="Margin" Value="0,0,0,8"/>
+        </Style>
+
+        <!-- Value Style -->
+        <Style x:Key="ValueStyle" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="32"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="Foreground" Value="#FF4A9EFF"/>
+        </Style>
+
+        <!-- Health Status Color Converters (implemented in code-behind) -->
+        <Style x:Key="HealthProgressBarStyle" TargetType="ProgressBar">
+            <Setter Property="Height" Value="20"/>
+            <Setter Property="Foreground" Value="#FF4A9EFF"/>
+            <Style.Triggers>
+                <Trigger Property="Value" Value="NaN">
+                    <Setter Property="Foreground" Value="#FF666666"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
+        <!-- Health Text Color Style -->
+        <Style x:Key="HealthTextStyle" TargetType="TextBlock" BasedOn="{StaticResource SmallValueStyle}">
+            <Setter Property="FontWeight" Value="SemiBold"/>
+        </Style>
+
+        <!-- Small Value Style -->
+        <Style x:Key="SmallValueStyle" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="16"/>
+            <Setter Property="Foreground" Value="White"/>
+        </Style>
+
+        <!-- Refresh Button Style -->
+        <Style x:Key="RefreshButtonStyle" TargetType="Button">
+            <Setter Property="Background" Value="#FF1A2438"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="BorderBrush" Value="#FF4A9EFF"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Padding" Value="12,6"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="4"
+                                Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Background" Value="#FF2A3448"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+    </Window.Resources>
+
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- Header -->
+        <Grid Grid.Row="0" Margin="0,0,0,20">
+            <StackPanel Orientation="Horizontal">
+                <TextBlock Text="📊 " FontSize="28" VerticalAlignment="Center"/>
+                <TextBlock Text="JARVIS Analytics Dashboard" 
+                           FontSize="28" 
+                           FontWeight="Bold" 
+                           VerticalAlignment="Center"/>
+            </StackPanel>
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                <TextBlock x:Name="LastUpdatedText" 
+                           Text="Last updated: --:--:--" 
+                           FontSize="12" 
+                           Foreground="#FFAAAAAA"
+                           VerticalAlignment="Center"
+                           Margin="0,0,12,0"/>
+                <Button Content="🔄 Refresh" 
+                        Style="{StaticResource RefreshButtonStyle}"
+                        Click="RefreshButton_Click"/>
+            </StackPanel>
+        </Grid>
+
+        <!-- Summary Cards Row -->
+        <Grid Grid.Row="1" Margin="0,0,0,16">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- Commands Card -->
+            <Border Grid.Column="0" Style="{StaticResource CardStyle}">
+                <StackPanel>
+                    <TextBlock Text="Commands Today" Style="{StaticResource SubheaderStyle}"/>
+                    <TextBlock x:Name="TotalCommandsText" Text="--" Style="{StaticResource ValueStyle}"/>
+                </StackPanel>
+            </Border>
+
+            <!-- Success Rate Card -->
+            <Border Grid.Column="1" Style="{StaticResource CardStyle}">
+                <StackPanel>
+                    <TextBlock Text="Success Rate" Style="{StaticResource SubheaderStyle}"/>
+                    <TextBlock x:Name="SuccessRateText" Text="--%" Style="{StaticResource ValueStyle}"/>
+                </StackPanel>
+            </Border>
+
+            <!-- Avg Time Card -->
+            <Border Grid.Column="2" Style="{StaticResource CardStyle}">
+                <StackPanel>
+                    <TextBlock Text="Avg Response" Style="{StaticResource SubheaderStyle}"/>
+                    <TextBlock x:Name="AvgTimeText" Text="--ms" Style="{StaticResource ValueStyle}"/>
+                </StackPanel>
+            </Border>
+
+            <!-- Uptime Card -->
+            <Border Grid.Column="3" Style="{StaticResource CardStyle}">
+                <StackPanel>
+                    <TextBlock Text="Session Uptime" Style="{StaticResource SubheaderStyle}"/>
+                    <TextBlock x:Name="UptimeText" Text="--h --m" Style="{StaticResource ValueStyle}" FontSize="24"/>
+                </StackPanel>
+            </Border>
+        </Grid>
+
+        <!-- Content Area -->
+        <ScrollViewer Grid.Row="2" VerticalScrollBarVisibility="Auto">
+            <StackPanel>
+                <!-- System Health Panel -->
+                <Border Style="{StaticResource CardStyle}">
+                    <StackPanel>
+                        <TextBlock Text="System Health (Live)" Style="{StaticResource HeaderStyle}"/>
+                        
+                        <Grid Margin="0,8,0,0">
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                            </Grid.RowDefinitions>
+
+                            <!-- CPU -->
+                            <StackPanel Grid.Row="0" Margin="0,0,0,12">
+                                <Grid>
+                                    <TextBlock Text="CPU" Style="{StaticResource SmallValueStyle}"/>
+                                    <TextBlock x:Name="CpuPercentText" Text="--%" HorizontalAlignment="Right" Style="{StaticResource SmallValueStyle}"/>
+                                </Grid>
+                                <ProgressBar x:Name="CpuProgressBar" Height="20" Margin="0,4,0,0" 
+                                             Minimum="0" Maximum="100" Value="0"
+                                             Foreground="#FF4AFF88" Background="#FF2A3448"/>
+                            </StackPanel>
+
+                            <!-- Memory -->
+                            <StackPanel Grid.Row="1" Margin="0,0,0,12">
+                                <Grid>
+                                    <TextBlock Text="Memory" Style="{StaticResource SmallValueStyle}"/>
+                                    <TextBlock x:Name="MemoryPercentText" Text="--%" HorizontalAlignment="Right" Style="{StaticResource SmallValueStyle}"/>
+                                </Grid>
+                                <ProgressBar x:Name="MemoryProgressBar" Height="20" Margin="0,4,0,0" 
+                                             Minimum="0" Maximum="100" Value="0"
+                                             Foreground="#FF4A9EFF" Background="#FF2A3448"/>
+                            </StackPanel>
+
+                            <!-- Disk -->
+                            <StackPanel Grid.Row="2" Margin="0,0,0,12">
+                                <Grid>
+                                    <TextBlock Text="Disk" Style="{StaticResource SmallValueStyle}"/>
+                                    <TextBlock x:Name="DiskPercentText" Text="--%" HorizontalAlignment="Right" Style="{StaticResource SmallValueStyle}"/>
+                                </Grid>
+                                <ProgressBar x:Name="DiskProgressBar" Height="20" Margin="0,4,0,0" 
+                                             Minimum="0" Maximum="100" Value="0"
+                                             Foreground="#FFFFA84A" Background="#FF2A3448"/>
+                            </StackPanel>
+
+                            <!-- Battery -->
+                            <StackPanel Grid.Row="3">
+                                <Grid>
+                                    <TextBlock Text="Battery" Style="{StaticResource SmallValueStyle}"/>
+                                    <TextBlock x:Name="BatteryPercentText" Text="--%" HorizontalAlignment="Right" Style="{StaticResource SmallValueStyle}"/>
+                                </Grid>
+                                <ProgressBar x:Name="BatteryProgressBar" Height="20" Margin="0,4,0,0" 
+                                             Minimum="0" Maximum="100" Value="0"
+                                             Foreground="#FF4AFF88" Background="#FF2A3448"/>
+                            </StackPanel>
+                        </Grid>
+                    </StackPanel>
+                </Border>
+
+                <!-- Recent Commands & Top Capabilities -->
+                <Grid Margin="0,16,0,0">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+
+                    <!-- Recent Commands -->
+                    <Border Grid.Column="0" Style="{StaticResource CardStyle}">
+                        <StackPanel>
+                            <TextBlock Text="Recent Commands" Style="{StaticResource HeaderStyle}"/>
+                            <ListBox x:Name="RecentCommandsList" 
+                                     Background="Transparent" 
+                                     BorderThickness="0"
+                                     Foreground="White"
+                                     Height="200"
+                                     ScrollViewer.VerticalScrollBarVisibility="Auto">
+                                <ListBox.ItemTemplate>
+                                    <DataTemplate>
+                                        <Border Background="#FF1E2C3E" 
+                                                BorderBrush="#FF2A3A4E" 
+                                                BorderThickness="1" 
+                                                CornerRadius="4" 
+                                                Padding="8,6" 
+                                                Margin="0,4">
+                                            <Grid>
+                                                <Grid.RowDefinitions>
+                                                    <RowDefinition Height="Auto"/>
+                                                    <RowDefinition Height="Auto"/>
+                                                </Grid.RowDefinitions>
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="*"/>
+                                                    <ColumnDefinition Width="Auto"/>
+                                                </Grid.ColumnDefinitions>
+                                                
+                                                <!-- Command Text -->
+                                                <TextBlock Grid.Row="0" Grid.Column="0" 
+                                                           Text="{Binding CommandText}" 
+                                                           FontWeight="SemiBold" 
+                                                           FontSize="13"
+                                                           TextTrimming="CharacterEllipsis"/>
+                                                
+                                                <!-- Status Badge -->
+                                                <Border Grid.Row="0" Grid.Column="1" 
+                                                        Background="{Binding Status, Converter={StaticResource StatusColorConverter}}"
+                                                        CornerRadius="3"
+                                                        Padding="6,2"
+                                                        Margin="8,0,0,0">
+                                                    <TextBlock Text="{Binding Status}" 
+                                                               FontSize="10" 
+                                                               FontWeight="Bold"
+                                                               Foreground="White"/>
+                                                </Border>
+                                                
+                                                <!-- Time Ago -->
+                                                <TextBlock Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="2"
+                                                           Text="{Binding TimeAgo}" 
+                                                           FontSize="11" 
+                                                           Foreground="#FFAAAAAA"
+                                                           Margin="0,4,0,0"/>
+                                            </Grid>
+                                        </Border>
+                                    </DataTemplate>
+                                </ListBox.ItemTemplate>
+                            </ListBox>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- Top Capabilities -->
+                    <Border Grid.Column="1" Style="{StaticResource CardStyle}">
+                        <StackPanel>
+                            <TextBlock Text="Top Capabilities" Style="{StaticResource HeaderStyle}"/>
+                            <ListBox x:Name="TopCapabilitiesList" 
+                                     Background="Transparent" 
+                                     BorderThickness="0"
+                                     Foreground="White"
+                                     Height="200">
+                                <ListBox.ItemTemplate>
+                                    <DataTemplate>
+                                        <Border Background="#FF1E2C3E" 
+                                                BorderBrush="#FF2A3A4E" 
+                                                BorderThickness="1" 
+                                                CornerRadius="4" 
+                                                Padding="8,6" 
+                                                Margin="0,4">
+                                            <Grid>
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="Auto"/>
+                                                    <ColumnDefinition Width="*"/>
+                                                    <ColumnDefinition Width="Auto"/>
+                                                </Grid.ColumnDefinitions>
+                                                
+                                                <!-- Rank Badge -->
+                                                <Border Grid.Column="0" 
+                                                        Background="#FF4A9EFF"
+                                                        CornerRadius="12"
+                                                        Width="24" Height="24"
+                                                        Margin="0,0,8,0">
+                                                    <TextBlock Text="{Binding Rank}" 
+                                                               FontWeight="Bold" 
+                                                               FontSize="12"
+                                                               Foreground="White"
+                                                               HorizontalAlignment="Center"
+                                                               VerticalAlignment="Center"/>
+                                                </Border>
+                                                
+                                                <!-- Capability Name -->
+                                                <TextBlock Grid.Column="1" 
+                                                           Text="{Binding DisplayName}"
+                                                           FontWeight="SemiBold"
+                                                           VerticalAlignment="Center"/>
+                                                
+                                                <!-- Usage Count Badge -->
+                                                <Border Grid.Column="2" 
+                                                        Background="#FF2A3A4E"
+                                                        CornerRadius="3"
+                                                        Padding="8,4"
+                                                        Margin="8,0,0,0">
+                                                    <TextBlock Text="{Binding Count}" 
+                                                               Foreground="#FFAAAAAA"
+                                                               FontSize="11"
+                                                               FontWeight="SemiBold"/>
+                                                </Border>
+                                            </Grid>
+                                        </Border>
+                                    </DataTemplate>
+                                </ListBox.ItemTemplate>
+                            </ListBox>
+                        </StackPanel>
+                    </Border>
+                </Grid>
+
+                <!-- Activity Timeline Chart -->
+                <Border Style="{StaticResource CardStyle}" Margin="0,16,0,0">
+                    <StackPanel>
+                        <TextBlock Text="Activity Timeline (Last 24h)" Style="{StaticResource HeaderStyle}"/>
+                        <controls:ActivityTimelineChart x:Name="ActivityChart"
+                                                        Height="150"
+                                                        Margin="0,8,0,0"
+                                                        HourlyData="{Binding HourlyActivity}"/>
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+        </ScrollViewer>
+    </Grid>
+</Window>

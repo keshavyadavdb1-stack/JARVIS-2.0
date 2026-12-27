@@ -1,0 +1,71 @@
+{
+  "name": "US Federal Holidays",
+  "country": "United States",
+  "description": "Federal holidays observed in the United States",
+  "yearRange": {
+    "startYear": 2024,
+    "endYear": 2030
+  },
+  "holidays": [
+    {
+      "name": "New Year's Day",
+      "month": 1,
+      "day": 1,
+      "type": "Fixed"
+    },
+    {
+      "name": "Martin Luther King Jr. Day",
+      "type": "Floating",
+      "observance": "third monday of january"
+    },
+    {
+      "name": "Presidents' Day",
+      "type": "Floating",
+      "observance": "third monday of february"
+    },
+    {
+      "name": "Memorial Day",
+      "type": "Floating",
+      "observance": "last monday of may"
+    },
+    {
+      "name": "Juneteenth",
+      "month": 6,
+      "day": 19,
+      "type": "Fixed"
+    },
+    {
+      "name": "Independence Day",
+      "month": 7,
+      "day": 4,
+      "type": "Fixed"
+    },
+    {
+      "name": "Labor Day",
+      "type": "Floating",
+      "observance": "first monday of september"
+    },
+    {
+      "name": "Columbus Day",
+      "type": "Floating",
+      "observance": "second monday of october"
+    },
+    {
+      "name": "Veterans Day",
+      "month": 11,
+      "day": 11,
+      "type": "Fixed"
+    },
+    {
+      "name": "Thanksgiving Day",
+      "type": "Floating",
+      "observance": "fourth thursday of november"
+    },
+    {
+      "name": "Christmas Day",
+      "month": 12,
+      "day": 25,
+      "type": "Fixed"
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "plugins": [
+    {
+      "pluginId": "com.jarvis.sample.weather",
+      "version": "1.0.0",
+      "name": "Weather Plugin",
+      "author": "JARVIS Team",
+      "description": "Provides weather information and forecasts using free weather APIs.",
+      "iconUrl": "https://example.com/icons/weather.png",
+      "homepageUrl": "https://github.com/jarvis/plugins/weather",
+      "tags": ["weather", "forecast", "climate"],
+      "dllFileName": "JARVIS.Plugin.Weather.dll",
+      "dependencies": [],
+      "permissions": ["WebAccess", "LocationAccess"],
+      "trustTier": "SignedFirstParty",
+      "capabilities": ["WeatherQuery", "ForecastQuery"]
+    },
+    {
+      "pluginId": "com.jarvis.sample.calculator",
+      "version": "1.0.0",
+      "name": "Advanced Calculator",
+      "author": "JARVIS Team",
+      "description": "Advanced mathematical calculations, unit conversions, and scientific functions.",
+      "iconUrl": "https://example.com/icons/calculator.png",
+      "homepageUrl": "https://github.com/jarvis/plugins/calculator",
+      "tags": ["math", "calculator", "science"],
+      "dllFileName": "JARVIS.Plugin.Calculator.dll",
+      "dependencies": [],
+      "permissions": [],
+      "trustTier": "BuiltInTrusted",
+      "capabilities": ["MathCalculation", "UnitConversion"]
+    }
+  ]
+}
