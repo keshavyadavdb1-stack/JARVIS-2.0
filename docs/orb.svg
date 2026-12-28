@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 198" width="1080" height="198" role="img" aria-labelledby="title">
+  <title id="title">JARVIS 2.0 · Windows desktop assistant — voice waveform surrounding a blue orb</title>
+  <defs>
+    <linearGradient id="bg" x2="1" y2=".45"><stop stop-color="#0a1329"/><stop offset="1" stop-color="#102852"/></linearGradient>
+    <radialGradient id="light"><stop stop-color="#358cff" stop-opacity=".65"/><stop offset="1" stop-color="#1678ee" stop-opacity="0"/></radialGradient>
+    <radialGradient id="glass" cx=".36" cy=".27" r=".76"><stop stop-color="#99fff2"/><stop offset=".26" stop-color="#30cbee"/><stop offset=".7" stop-color="#2561da"/><stop offset=".92" stop-color="#16368b"/><stop offset="1" stop-color="#82ceff"/></radialGradient>
+  </defs>
+  <rect width="1080" height="198" rx="18" fill="url(#bg)"/>
+  <g transform="translate(809 99)">
+    <circle r="178" fill="url(#light)"/>
+    <g stroke="#70f2da" stroke-width="3" stroke-linecap="round">
+      <path d="M-244 -8v16" opacity="0.16"/>
+      <path d="M-236 -4v8" opacity="0.19"/>
+      <path d="M-228 -3v6" opacity="0.21"/>
+      <path d="M-220 -7v14" opacity="0.24"/>
+      <path d="M-212 -4v8" opacity="0.27"/>
+      <path d="M-204 -8v16" opacity="0.30"/>
+      <path d="M-196 -16v32" opacity="0.32"/>
+      <path d="M-188 -14v28" opacity="0.35"/>
+      <path d="M-180 -15v30" opacity="0.38"/>
+      <path d="M-172 -10v20" opacity="0.41"/>
+      <path d="M-164 -3v6" opacity="0.43"/>
+      <path d="M-156 -7v14" opacity="0.46"/>
+      <path d="M-148 -4v8" opacity="0.49"/>
+      <path d="M-140 -3v6" opacity="0.52"/>
+      <path d="M-132 -11v22" opacity="0.54"/>
+      <path d="M-124 -15v30" opacity="0.57"/>
+      <path d="M-116 -23v46" opacity="0.60"/>
+      <path d="M-108 -25v50" opacity="0.63"/>
+      <path d="M-100 -13v26" opacity="0.66"/>
+      <path d="M-92 -9v18" opacity="0.68"/>
+      <path d="M-84 -6v12" opacity="0.71"/>
+      <path d="M-76 -2v4" opacity="0.74"/>
+      <path d="M76 -2v4" opacity="0.74"/>
+      <path d="M84 -6v12" opacity="0.71"/>
+      <path d="M92 -9v18" opacity="0.68"/>
+      <path d="M100 -13v26" opacity="0.66"/>
+      <path d="M108 -25v50" opacity="0.63"/>
+      <path d="M116 -23v46" opacity="0.60"/>
+      <path d="M124 -15v30" opacity="0.57"/>
+      <path d="M132 -11v22" opacity="0.54"/>
+      <path d="M140 -3v6" opacity="0.52"/>
+      <path d="M148 -4v8" opacity="0.49"/>
+      <path d="M156 -7v14" opacity="0.46"/>
+      <path d="M164 -3v6" opacity="0.43"/>
+      <path d="M172 -10v20" opacity="0.41"/>
+      <path d="M180 -15v30" opacity="0.38"/>
+      <path d="M188 -14v28" opacity="0.35"/>
+      <path d="M196 -16v32" opacity="0.32"/>
+      <path d="M204 -8v16" opacity="0.30"/>
+      <path d="M212 -4v8" opacity="0.27"/>
+      <path d="M220 -7v14" opacity="0.24"/>
+      <path d="M228 -3v6" opacity="0.21"/>
+      <path d="M236 -4v8" opacity="0.19"/>
+      <path d="M244 -8v16" opacity="0.16"/>
+    </g>
+    <g fill="none" stroke="#95dfff"><circle r="80" opacity=".22"/><circle r="65" stroke-dasharray="2 6"/><circle r="54" opacity=".6"/></g>
+    <circle r="47" fill="url(#glass)"/>
+  </g>
+  <g font-family="Segoe UI, Arial, sans-serif">
+    <text x="51" y="98" font-size="64" font-weight="700" letter-spacing="3" fill="#f5faff">JARVIS <tspan fill="#75efd9">2.0</tspan></text>
+    <text x="54" y="143" font-size="24" fill="#d2e4ff">Windows desktop assistant</text>
+  </g>
+</svg>

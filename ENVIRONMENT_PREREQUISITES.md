@@ -1,6 +1,6 @@
 # Windows setup
 
-Start with the desktop app. Add speech, browser integration and cloud services according to the features you use.
+For the installer or ZIP, follow [First launch on Windows](docs/getting-started.md). The steps below use a source checkout.
 
 ## Build from source
 
@@ -27,7 +27,7 @@ For a prebuilt framework-dependent host, use the .NET 10 Windows Desktop Runtime
 | Cloud AI | Run `.\START_JARVIS.ps1 -Setup` after building. Enter the desired provider key at the prompt. Press Enter to skip the others. |
 | Speech input | Allow desktop microphone access and follow [speech setup](backend/python_voice/README.md). The default Google recognition path requires internet. |
 | Spoken replies | Choose a playback device and an installed Windows SAPI voice. |
-| Browser integration | Follow [pairing and permissions](backend/browser-extension/README.md) in a dedicated browser profile. |
+| Experimental browser integration | Follow [pairing and permissions](backend/browser-extension/README.md) in a dedicated browser profile. |
 | Hardware controls | Check for compatible Windows device interfaces. Brightness adjustments depend on the display. |
 
 ## Local settings and troubleshooting

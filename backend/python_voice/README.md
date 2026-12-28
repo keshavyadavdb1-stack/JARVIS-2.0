@@ -1,8 +1,19 @@
 # Speech input and spoken replies
 
-The default speech path has three stages. Vosk listens locally for a wake word, the Python helper sends spoken commands to Google Speech Recognition, and Windows SAPI reads replies aloud. The orb microphone provides a second way to start a command.
+The wake word uses Vosk locally. After activation, the speech recognizer turns your command into text. Windows SAPI reads replies aloud. You can also start a command with the orb microphone.
 
-## Set up speech on Windows
+## Choose a recognizer
+
+| Voice Settings option | Where speech goes | Requirements |
+| --- | --- | --- |
+| Google | Command audio goes to Google over the internet. | Python and the speech packages below |
+| Vosk | Recognition runs on this PC. Accuracy varies with the model, language and microphone. | Downloaded Vosk model |
+
+At startup the [host](../src/JARVIS.Host/Program.cs) selects Vosk if the Google helper dependencies are missing. If the internet drops during a Google session, switch to typed input or choose Vosk. The bundled setup downloads a small English model, so try typing Hindi and Hinglish examples first.
+
+**Installed the Windows app?** Setup already attempts to install speech requirements. Check the selected input device and Voice Settings. If setup was interrupted, run `Install Requirements.cmd` beside `JARVIS.exe` and restart the app. The checkout steps below are for developers.
+
+## Set up speech from source
 
 1. Allow desktop apps to use the microphone. Select the input device and speakers you intend to use.
 2. From the repository root, download the wake model into `backend\models\vosk`. Running the script from the backend directory keeps the model in the host’s search path.

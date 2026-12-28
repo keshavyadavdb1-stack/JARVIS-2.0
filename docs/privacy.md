@@ -1,31 +1,28 @@
-# Data handling
+# What JARVIS stores and sends
 
-JARVIS can work with information from your Windows session. What it handles depends on your commands and the services you enable.
+You can try typed commands such as **“Which available drive has the most free space?”** without entering an AI key. Speech recognition, cloud AI and web requests have separate data flows. Skipping AI setup still allows online speech recognition when Google is selected.
 
-| Feature | Data to consider |
+## Before you use a feature
+
+| Feature | What happens |
 | --- | --- |
-| Window and file commands | Window titles, paths, file names and requested contents |
-| Reminders and memory | Text you supply, times and saved records |
-| Speech recognition | Microphone audio and recognized words. Online recognition can send audio to a speech provider. |
-| AI services | Requests and context selected for processing by the configured provider |
-| Browser integration | Information available to the paired extension under its granted permissions |
-| Diagnostics | Command history, application events, action outcomes and error details |
+| Windows controls | Commands can read window titles, file paths and requested content, or change the desktop. Check the target before approving an action. |
+| Wake word and speech | Wake detection uses a local model. Google recognition sends command audio to Google. Vosk recognizes speech locally. Windows voices read replies aloud. Check Voice Settings before speaking. |
+| Cloud AI | A provider can receive your request, recent conversation and relevant saved memories. A fallback provider can receive a request if configured. Check which providers have keys. |
+| Screen analysis | Cloud analysis can send a screenshot to an AI provider. Close private windows and hide notifications before asking about your screen. |
+| Searches and weather | Queries and network lookups contact external services. Name a city or set `Weather:DefaultLocation` to specify a location. |
+| Browser Bridge | The optional extension asks for access to tabs, scripting, storage and HTTP/HTTPS sites. Use a separate profile with synthetic data. The host bridge defaults to off. |
 
-## Where information goes
+Local recognition controls how speech becomes text. The resulting request can still use an online service. Read the [first-launch notice](../backend/src/JARVIS.Host/PrivacyNotice.cs) and [speech guide](../backend/python_voice/README.md) before enabling voice.
 
-The default Windows profile is `%APPDATA%\JARVIS`. It contains a SQLite database, logs and a vault. The API key setup tool uses Windows DPAPI for saved credentials. Treat other files such as transcripts and exported memory records as sensitive in their own right.
+## On this PC
 
-Wake-word detection uses a local model. The Google speech path sends spoken commands for recognition. AI requests use the configured provider and can use a fallback provider. Web searches and network lookups contact their respective services. For weather, name a city or set `Weather:DefaultLocation` to specify the location explicitly.
+The default profile is `%APPDATA%\JARVIS`. It can contain a SQLite database, memories, reminders, logs, backups and a credential vault. Logs may reveal commands, paths, outcomes and errors. A deleted memory may remain in a backup for a while. Uninstalling the app leaves this profile in place.
 
-## Before you enable an integration
+The key setup tool uses Windows DPAPI for saved credentials. Keep the entire profile private, including database copies and exported records. Set up keys separately when moving to another Windows account or machine.
 
-- Check the provider, account, permissions and usage terms. Use a dedicated test profile for experiments.
-- Keep microphone access limited to intended sessions. Start with typed input when working around other people.
-- Review the requested target before approving file, window or browser operations.
-- Treat local databases, application logs, crash dumps and exported settings as private. They may contain details about your activity.
+## Asking for help
 
-## Sharing a bug report
+Reproduce the issue with made-up data. Share the version, steps and observed behavior. Omit audio, screenshots of private windows, full logs, profile folders, API keys and pairing tokens. [Report security concerns privately](../SECURITY.md).
 
-Reproduce the issue with a synthetic file and a short, invented command. Include the build, expected outcome and actual outcome. Redact account names, absolute paths, tokens and personal content. For sensitive reports, follow [security reporting](../SECURITY.md).
-
-[Back to JARVIS](../README.md)
+[First launch](getting-started.md) · [Back to JARVIS](../README.md)
